@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Who · 지난 대화</title>
+  <link rel="stylesheet" href="./desk.css">
+</head>
+<body>
+  <header>
+    <div><h1>Who</h1><span>Intelligence</span></div>
+    <div><span id="state" role="status">연결 확인 중</span><button id="pair" disabled>G2 연결</button></div>
+  </header>
+  <main>
+    <aside>
+      <div class="line"><h2>지난 대화</h2><select id="scope" aria-label="Arca 계정"></select></div>
+      <input id="query" autocomplete="off" spellcheck="false" type="search" placeholder="이름이나 주제 검색" aria-label="이름이나 주제 검색" maxlength="120">
+      <div class="line"><span id="matches" role="status"></span><button class="plain" id="refresh">새로고침</button></div>
+      <nav id="results" aria-label="대화 목록"></nav>
+    </aside>
+    <article>
+      <div class="line"><h2 id="heading">기억 미리보기</h2><button class="plain" id="sample">예시 보기</button></div>
+      <details id="intro">
+        <summary>첫 만남 · 대화에서 단서 찾기</summary>
+        <p class="note">한 사람의 자기소개를 한 줄씩 입력하세요. 아래에서 이름과 내용을 확인한 뒤 안경에 보낼 수 있습니다.</p>
+        <textarea id="captions" rows="4" aria-label="직접 입력한 대화" autocomplete="off" maxlength="2400" placeholder="저는 민지예요.&#10;성수에서 만났어요."></textarea>
+        <div class="actions"><button id="addLine">예시 한 줄 추가</button><button id="useClues">편집기에 옮기기</button></div>
+        <p id="facts" role="status"></p>
+      </details>
+      <div id="lens" aria-live="polite"></div>
+      <div class="line">
+        <span id="date">맥에서만 미리 볼 수 있습니다.</span>
+        <div id="pager" hidden><button id="one" aria-pressed="true">대화</button><button id="two" aria-pressed="false">결정과 약속</button></div>
+      </div>
+      <form id="editor" autocomplete="off">
+        <label for="person">만난 사람</label>
+        <input id="person" required maxlength="64" placeholder="함께 이야기한 사람의 이름" spellcheck="false">
+        <div id="hints"></div>
+        <div class="line"><label for="topic">나눈 이야기</label><select id="topics" aria-label="요약 선택"></select></div>
+        <textarea id="topic" rows="2" maxlength="600" required spellcheck="false" placeholder="목록에서 대화를 고르거나 직접 적어 주세요."></textarea>
+        <details id="more">
+          <summary>결정과 약속 <span id="extras"></span></summary>
+          <div class="line"><label for="decision">결정</label><select id="decisions" aria-label="결정 선택"></select></div>
+          <textarea id="decision" rows="2" maxlength="350" spellcheck="false"></textarea>
+          <div class="line"><label for="promise">약속</label><select id="promises" aria-label="약속 선택"></select></div>
+          <textarea id="promise" rows="2" maxlength="350" spellcheck="false"></textarea>
+        </details>
+        <div class="actions">
+          <button id="send" type="submit" disabled>안경에 띄우기</button>
+          <button id="clear" type="button">지우기</button>
+        </div>
+        <p role="status" id="notice"></p>
+        <p class="note">미리 본 문장만 안경에 보냅니다. 원본은 바뀌지 않습니다. 화면은 12초 뒤 숨겨지고 90초 동안 다시 볼 수 있습니다.</p>
+      </form>
+      <form id="follow" hidden autocomplete="off">
+        <label for="day">약속을 내 캘린더에 담기</label>
+        <p id="reminder"></p>
+        <div class="actions">
+          <input id="day" type="date" aria-label="일정 날짜" required>
+          <button id="save-date" type="submit">일정 파일 받기</button>
+        </div>
+        <p class="note" id="saved" role="status">직접 날짜를 고르세요. 초대는 보내지 않습니다.</p>
+      </form>
+    </article>
+  </main>
+  <dialog id="qr">
+    <div class="line"><h2>Even G2 연결</h2><button class="plain" id="close">닫기</button></div>
+    <img id="code" alt="Even Hub 연결 전용 QR 코드">
+    <p>맥과 휴대폰을 같은 개인 Wi-Fi에 연결하세요. 휴대폰에서 Even Realities 앱의 Even Hub를 열고 Scan QR로 코드를 비춰 주세요.</p>
+    <p class="note">한 대만 연결할 수 있습니다. 이 코드는 다른 사람에게 보여주지 마세요. 다시 연결하려면 맥에서 Recall.command를 다시 여세요.</p>
+  </dialog>
+  <script type="module" src="./desk.js"></script>
+</body>
+</html>

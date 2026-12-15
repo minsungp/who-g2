@@ -1,0 +1,33 @@
+:root { font: 16px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif; background:#f6f6f1; color:#1c211d; color-scheme:light dark; --surface:#fff; --muted:#555e57; --line:#c7cec8; --ink:#193624; --paper:white; }
+* { box-sizing:border-box; }
+[hidden] { display:none!important; }
+body,h1,p { margin:0; }
+main { max-width:540px; margin:auto; padding:max(18px,env(safe-area-inset-top)) 21px max(32px,env(safe-area-inset-bottom)); }
+header,.bar,.meta { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+header { margin:4px 0 24px; }
+h1 { font:italic 54px/.96 Georgia,serif; letter-spacing:-3px; }
+button,input,textarea { font:inherit; color:inherit; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--surface); min-height:48px; }
+button { font-weight:560; min-width:64px; cursor:pointer; touch-action:manipulation; }
+button:active { opacity:.7; }
+button:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px solid #6c9a6b; outline-offset:2px; }
+button.main { background:var(--ink); color:var(--paper); border-color:transparent; flex:1; }
+#language { background:none; border:0; font-size:14px; padding-right:0; }
+.lens { background:#09120e; color:#b9fba3; border-radius:22px; aspect-ratio:2; display:grid; align-items:center; padding:6% 5%; letter-spacing:-.025em; min-width:0; }
+#screen { min-width:0; font:500 clamp(13px,3.75vw,20px)/1.53 -apple-system,BlinkMacSystemFont,system-ui,sans-serif; }
+#screen div { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#screen div:first-child { color:#d8ffca; font-weight:650; }
+#screen div:nth-child(3) { color:#95ce84; }
+.meta,p,label { font-size:14px; color:var(--muted); }
+.meta { margin:12px 0 26px; min-height:21px; }
+#count { white-space:nowrap; font-variant-numeric:tabular-nums; }
+#status.error { color:#ad3724; }
+textarea,input { width:100%; margin:6px 0 16px; font-size:16px; display:block; resize:none; color:CanvasText; }
+#manual { flex:1; }
+#recall { width:100%; margin-top:10px; }
+form { margin:24px 0; }
+form button,#retry { width:100%; }
+p { margin-top:18px; line-height:1.55; text-wrap:pretty; word-break:keep-all; }
+@media(prefers-color-scheme:dark) {
+  :root { background:#161a17; color:#f4f6f0; --surface:#242b26; --muted:#b8beb9; --line:#414b42; --ink:#c2efae; --paper:#122513; }
+  #status.error { color:#feb99e; }
+}

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.ehpk
+*.log
+.omx/
+.DS_Store
+.env*
+
+__pycache__/
+
+artifacts/
+*.ics
+.venv/

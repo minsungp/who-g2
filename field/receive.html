@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Who · Arca</title>
+<link rel="stylesheet" href="./who.css">
+</head>
+<body>
+<main>
+  <header><h1>Who</h1><button id="language" type="button">English</button></header>
+  <div class="lens"><div id="screen" aria-live="polite"></div></div>
+  <div class="meta"><span id="status" role="status"></span><span id="count"></span></div>
+  <div class="bar"><button id="next" class="main" type="button"></button><button id="clear" type="button"></button></div>
+  <p id="hint"></p>
+  <p id="state" role="status"></p>
+</main>
+<script type="module" src="./receive.js"></script>
+</body>
+</html>

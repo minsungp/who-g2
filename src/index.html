@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src ipc://localhost; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Who</title>
+  <link rel="stylesheet" href="./who.css">
+</head>
+<body>
+  <main>
+    <header><h1>Who</h1><button id="language" type="button">한국어</button></header>
+    <div class="lens" aria-live="polite"><div id="screen"></div></div>
+    <div class="meta"><span id="status" role="status"></span><span id="count"></span></div>
+    <section id="selected" hidden>
+      <div class="bar"><button id="advance" class="main" type="button"></button><button id="clear" type="button"></button></div>
+      <p id="hint"></p>
+    </section>
+    <section id="entry">
+      <label class="paste" for="import" id="from"></label>
+      <textarea autocomplete="off" autocorrect="off" autocapitalize="off" rows="1" maxlength="4097" spellcheck="false" id="import"></textarea>
+      <div class="bar"><button type="button" id="sample" class="main"></button><button type="button" id="manual"></button></div>
+      <button id="recall" type="button"></button>
+      <form hidden id="conversation" autocomplete="off">
+        <label><span id="personLabel"></span><input name="name" maxlength="64" required></label>
+        <label><span id="dateLabel"></span><input name="date" maxlength="40"></label>
+        <label><span id="topicLabel"></span><textarea name="topic" rows="3" maxlength="600" required></textarea></label>
+        <label><span id="decisionLabel"></span><textarea name="decision" rows="2" maxlength="350"></textarea></label>
+        <label><span id="promiseLabel"></span><textarea name="promise" rows="2" maxlength="350"></textarea></label>
+        <button class="main" id="showMemory"></button>
+      </form>
+      <form hidden id="create" autocomplete="off">
+        <label><span id="nameLabel"></span><input name="name" maxlength="64" required></label>
+        <label><span id="roleLabel"></span><input name="role" maxlength="80"></label>
+        <label><span id="placeLabel"></span><input name="place" maxlength="80"></label>
+        <label><span id="socialLabel"></span><input name="social" maxlength="80" autocapitalize="off" spellcheck="false"></label>
+        <label><span id="noteLabel"></span><input name="note" maxlength="160"></label>
+        <button class="main" id="show"></button>
+      </form>
+      <p id="privacy"></p>
+    </section>
+    <button id="retry" type="button" hidden></button>
+  </main>
+  <script type="module" src="./who.js"></script>
+</body>
+</html>
