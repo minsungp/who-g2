@@ -38,3 +38,16 @@ test('the simulator fixture is exactly the progressive output',()=>{
  const fixture=JSON.parse(readFileSync(new URL('../fixtures/clues.json',import.meta.url)))
  assert.deepEqual(fixture,story.lines.map((_,i)=>glance(story.lines.slice(0,i+1),i===3?story.promise:'')))
 })
+import {reunion,reunionFrames,recallClues} from '../field/clues.js'
+test('a shared event never discloses a name or promise, a specific detail suggests a person, and confirmation unlocks the tap',()=>{
+ const frames=reunionFrames()
+ assert.deepEqual(frames,JSON.parse(readFileSync(new URL('../fixtures/reunion.json',import.meta.url))))
+ assert.doesNotMatch(JSON.stringify(frames.slice(0,2)),/Hana|Jay|silver|photos/)
+ assert.equal(frames[2][0][0],'Hana?')
+ assert.equal(frames[2].length,1)
+ assert.equal(frames[3][0][0],'Hana')
+ assert.match(frames[3][1].join(' '),/silver ring photos/)
+ assert.equal(recallClues(reunion.lines,reunion.notes,'Jay').length,1)
+ assert.deepEqual(recallClues(['Hey! Remember me?'],reunion.notes),[])
+ assert.equal(recallClues(reunion.lines,[...reunion.notes,{...reunion.notes[0],name:'Alice'}],'Hana').length,1)
+})

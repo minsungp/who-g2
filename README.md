@@ -3,16 +3,16 @@
 
 [Try the interactive story](https://minsungp.github.io/who-g2/) · [Download the prototype](https://github.com/minsungp/who-g2/releases/latest) · [Simulator evidence](evidence/)
 
-Hana says she designs jewelry. You remember meeting her at Seongsu Design Fair and trying on a titanium ring. What did you promise? Tap once. **Send silver ring photos by Friday.**
+“We met at the design fair in Seoul. Last Friday?” Two people fit. “You let me try on that titanium ring.” Now a name comes to mind. Confirm Hana. What did you promise? Tap once. **Send silver ring photos by Friday.**
 
-| First hello | Four clues | One tap |
+| Shared venue | Candidate | One tap |
 |---|---|---|
-| ![Name](evidence/clue-1.png) | ![Intro](evidence/clue-4.png) | ![Promise](evidence/clue-tap.png) |
+| ![Venue](evidence/reunion-1.png) | ![Match](evidence/reunion-3.png) | ![Promise](evidence/reunion-tap.png) |
 
 These are captures from the official Even Hub simulator with fictional data. The film uses original 3D animation, synthesized voices, enlarged simulator output and a simulated ring event.
 
 ## Try it
-1. Open the web story. Press 대화 시작, advance line by line, then press 반지 탭하기. Set a date to download a private calendar file. The preview uses the same local clue rules and session state as the prototype. It does not pair with glasses.
+1. Open the web story. Press 대화 시작, advance line by line, then press 반지 탭하기. Set a date to download a private calendar file. The preview uses the same local clue rules and session state as the prototype. The reunion matches phrases against two fictional notes. Confirm the candidate before the tap. It does not pair with glasses.
 2. Try 직접 대화 입력하기. Paste one speaker’s introduction, one sentence per line. For example, “I'm Hana.” then “I design jewelry at Forma.” or “저는 민지예요.” then “성수에서 만났어요.” Add a confirmed promise separately. A few Korean and English patterns produce suggestions. They can miss or misread statements. Review each one.
 3. For glasses, the standalone Who.ehpk offers a sample, manual entry, and temporary card import. The optional Mac desk adds caption review, local Arca notes, a paired receiver, and calendar export. These are separate entry points. No account is needed for the fictional story.
 
@@ -38,7 +38,7 @@ The build emits ArcaMemory.ehpk, distributed as Who.ehpk. To open only the stati
 - There is no face recognition, microphone capture, automatic identification, social lookup, outbound messaging or automatic calendar invite. Typed text and previously saved notes are the inputs. Keep personal records out of public demos.
 
 ## Verification
-24 Node tests, 12 Python tests. Chrome checks covered first introductions, clearing, account isolation, a second client, the paired phone, a saved calendar file, and small screens. Official Linux arm64 Even Hub simulator 0.9.5 with SDK 0.0.16 rendered four progressively populated screens, then the promise after an injected ring-host log event. See [the replay](tools/test-simulator.py) and [its input](fixtures/clues.json).
+25 Node tests, 12 Python tests. Chrome checks covered first introductions, clearing, account isolation, a second client, the paired phone, a saved calendar file, and small screens. Official Linux arm64 Even Hub simulator 0.9.5 with SDK 0.0.16 rendered four progressively populated screens, then the promise after an injected ring-host log event. See [the replay](tools/test-simulator.py) and [its reunion input](fixtures/reunion.json).
 
 ~~~sh
 SIM_BINARY=/path/to/evenhub-simulator .venv/bin/python -B tools/test-simulator.py

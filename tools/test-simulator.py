@@ -69,6 +69,17 @@ def run():
     assert frame('clue-tap') not in seen
     with phone.lock:phone.reset()
     time.sleep(.8)
+    for i,pages in enumerate(json.loads(Path('fixtures/reunion.json').read_text()),1):
+        assert phone.send(pages)
+        wait_for(lambda:phone.state()=='shown','Missing reunion acknowledgement')
+        time.sleep(.5)
+        pic=frame(f'reunion-{i}')
+        assert pic not in seen
+        seen.add(pic)
+    inject('highlight phone not listening')
+    assert frame('reunion-tap')== (Image.open(out/'clue-tap.png').convert('RGB').tobytes())
+    with phone.lock:phone.reset()
+    time.sleep(.8)
     card=json.loads(Path('fixtures/encounter.json').read_text())['pages']
     assert '예시' in card[0][0]
     assert phone.send(card)

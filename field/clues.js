@@ -42,3 +42,26 @@ export function glance(lines,promise=''){
   if(rows.length>6)throw Error('Shorten the follow-up')
   return [first,rows]
 }
+
+// A fictional reunion. A place alone must never unlock a person's private task.
+export const reunion={
+ lines:['We met at the design fair in Seoul.','Last Friday?','You let me try on that titanium ring.','Hana?'],
+ notes:[{name:'Hana',place:'Design fair in Seoul',when:'Last Friday',topic:'titanium ring',promise:story.promise},
+        {name:'Jay',place:'Design fair in Seoul',when:'Last Friday',topic:'silver bracelet',promise:'Share the booth map.'}]
+}
+export function recallClues(lines,notes,confirmed=''){
+ const text=lines.map(clean).join(' ').toLowerCase()
+ const fields=['place','when','topic']
+ const matches=notes.map(note=>({note,found:fields.filter(k=>note[k]&&text.includes(note[k].toLowerCase()))}))
+ const count=Math.max(0,...matches.map(m=>m.found.length))
+ if(!count)return []
+ const best=matches.filter(m=>m.found.length===count)
+ const shared=best[0].found.filter(k=>best.every(m=>m.found.includes(k)&&m.note[k]===best[0].note[k]))
+ const {note}=best[0],facts=shared.map(k=>trim(note[k]))
+ if(best.length!==1||count<2)return [['Past conversations',...facts]]
+ if(confirmed!==note.name)return [[trim(note.name)+'?',...facts]]
+ const pages=glance(['My name is '+note.name+'.'],note.promise)
+ if(!pages.length)return []
+ return [[trim(note.name),...facts],...pages.slice(1)]
+}
+export const reunionFrames=()=>reunion.lines.map((_,i)=>recallClues(reunion.lines.slice(0,i+1),reunion.notes,i===3?'Hana':''))
