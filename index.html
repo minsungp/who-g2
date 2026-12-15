@@ -1,20 +1,21 @@
-<!doctype html>
-<html lang="ko">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f4ed"><meta name="description" content="Who for Even G2. Follow the clues, then tap for the promise.">
-<title>Who · Intelligence</title><link rel="stylesheet" href="./demo/main.css">
-<header><span><i>Who</i> &nbsp; by Intelligence</span><a href="https://github.com/minsungp/who-g2">GitHub ↗</a></header>
-<main>
-<section id="stage">
-<img id="art" src="./demo/hello.jpg" alt="행사장에서 손을 흔드는 하나">
-<div id="visual"><small id="label">EVEN G2　 /　 INTERACTIVE DEMO</small><h1 id="title">Remember<br>me?</h1><div id="screen" hidden aria-live="polite"></div></div>
-</section>
-<section id="panel"><div><small id="step">00　 /　 05</small><h2 id="line">“저, 기억하세요?”</h2><p id="help">예시 대화를 한 줄씩 읽고 안경에 어떤 단서가 뜨는지 보세요.</p></div>
-<div id="controls"><button id="next">대화 시작　→</button><button id="again" hidden>처음부터</button></div></section>
-<form id="event" hidden><label>약속 날짜 <input required type="date" id="date"></label><button>내 캘린더에 담기 (.ics)</button></form>
-<details><summary>직접 대화 입력하기</summary>
-<p>한 사람의 자기소개를 한 줄씩 넣어 보세요. 예를 들어 “저는 민지예요.” “성수에서 만났어요.”처럼요. 이 브라우저에서만 처리합니다.</p>
-<textarea rows="4" id="captions" maxlength="2400" placeholder="I'm Hana.&#10;I design jewelry at Forma."></textarea>
-<label>직접 확인한 약속 (선택)<input id="promise" maxlength="100"></label><button id="custom">단서 보기</button><p id="error" role="alert"></p></details>
-<footer>화면은 G2 표시 방식을 재현한 웹 데모입니다. 얼굴 인식이나 녹음은 하지 않습니다. <a href="https://github.com/minsungp/who-g2/tree/main/evidence">공식 시뮬레이터 캡처 ↗</a></footer>
-</main><script type="module" src="./demo/main.js"></script></html>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who · After Hello</title><link rel="stylesheet" href="./demo/main.css">
+<header><span><i>Who</i>　by Intelligence</span><a href="https://youtu.be/-Q4fNQg6pgY">YouTube ↗</a></header>
+<main><section id="stage"><img id="art" src="./demo/after.jpg" alt="악수하는 장면"><div id="visual" hidden><small id="label">EVEN G2　 /　 SIMULATOR</small><img id="display" alt="" style="position:static;z-index:1;object-fit:contain;width:min(470px,100%);height:auto;border-radius:18px;background:black"></div></section>
+<section id="panel"><div><small id="step">00 / 06</small><h2 id="line">인사 다음엔 무슨 말을 하지?</h2><p id="help">상대가 직접 공유한 글에서 대화의 실마리를 찾으세요.</p></div><div id="controls"><button id="next">반지 탭 체험　→</button><button id="again" hidden>처음부터</button></div></section>
+<footer>가상 X 프로필과 공식 G2 시뮬레이터 캡처를 쓴 데모입니다. 실제 계정에 접속하지 않습니다.<br><a href="./recall.html">다시 만났을 때 약속 떠올리기</a>　 <a href="https://github.com/minsungp/who-g2">GitHub ↗</a></footer></main>
+<script type="module">
+const el=id=>document.getElementById(id)
+const states=[
+ ['after.jpg','인사 다음엔 무슨 말을 하지?','상대가 직접 공유한 글에서 대화의 실마리를 찾으세요.','반지 탭 체험　→'],
+ ['tapnew.png','하나 님, 프로필을 공유할까요?','X 프로필과 글 세 개를 한 번만 공유하는 예시입니다.','공유하기'],
+ ['encounter.png','김하나 · 서울 · 산업 디자이너','“Industrial designer based in Seoul.”','다음 단서',1],
+ ['encounter.png','이 사람도 반지를 만들어요.','“Building a titanium ring. Finally got the fit right.”','다음 단서',2],
+ ['encounter.png','무려 열두 가지 마감을 시험했대요.','“I just tested 12 different finishes. One clear winner.”','질문 보기','3'],
+ ['encounter.png','“어떤 게 제일 좋았어요?”','글을 읽은 에이전트가 세 번째 글을 골랐습니다.','대답 보기 →','tap'],
+ ['answer.png','“7번이요. 보실래요?”','대화가 시작됩니다.','다시 체험하기']]
+let n=0
+function show(i){n=i;const [src,title,body,cta,key]=states[n];el('art').src='./demo/'+src;el('art').alt=title;el('line').textContent=title;el('help').textContent=body;el('step').textContent='0'+i+' / 06';el('next').textContent=cta;el('again').hidden=!i;el('visual').hidden=!key;el('stage').classList.toggle('on',!!key);if(key){el('display').src='./evidence/social-'+key+'.png';el('display').alt=title}}
+el('next').onclick=()=>show((n+1)%states.length)
+el('again').onclick=()=>show(0)
+</script></html>

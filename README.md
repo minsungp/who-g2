@@ -1,7 +1,15 @@
-# Who
+# Who · After Hello
+
+[Watch the 48-second film](https://youtu.be/-Q4fNQg6pgY) · [Try the opt-in share](https://minsungp.github.io/who-g2/)
+
+Two strangers shake hands. After Hana shares her profile, which of three posts gives you a question worth asking? The local agent selected the post about twelve finishes. “Which one won?”
+
+The new film uses generated photographs and synthetic narration. NFC and X sharing are staged. The browser replays the result. On Apple Silicon with mlx-lm and cached Qwen3-4B-Instruct-2507-4bit, run `python tools/profile.py fixtures/share.json` to reproduce the local selection. The selected post informed the scripted question. The separate [simulator replay](tools/test-simulator.py) sends [prepared cards](fixtures/social.json) and captures the G2 output. No live X ingestion, identity detection, or hardware pairing is claimed.
+
+## Recall · companion demo
 **Remember the promise.** A conversation companion for Even G2 by Intelligence · Ralphthon Physical T3 · Minsung Park.
 
-[Try the interactive story](https://minsungp.github.io/who-g2/) · [Download the prototype](https://github.com/minsungp/who-g2/releases/latest) · [Simulator evidence](evidence/)
+[Try the interactive story](https://minsungp.github.io/who-g2/recall.html) · [Download the prototype](https://github.com/minsungp/who-g2/releases/latest) · [Simulator evidence](evidence/)
 
 “We met at the design fair in Seoul. Last Friday?” Two people fit. “You let me try on that titanium ring.” Now a name comes to mind. Confirm Hana. What did you promise? Tap once. **Send silver ring photos by Friday.**
 
@@ -9,7 +17,7 @@
 |---|---|---|
 | ![Venue](evidence/reunion-1.png) | ![Match](evidence/reunion-3.png) | ![Promise](evidence/reunion-tap.png) |
 
-These are captures from the official Even Hub simulator with fictional data. The film uses original 3D animation, synthesized voices, enlarged simulator output and a simulated ring event.
+These are captures from the official Even Hub simulator with fictional data. The earlier reunion demo uses original 3D animation and a simulated ring event.
 
 ## Try it
 1. Open the web story. Press 대화 시작, advance line by line, then press 반지 탭하기. Set a date to download a private calendar file. The preview uses the same local clue rules and session state as the prototype. The reunion matches phrases against two fictional notes. Confirm the candidate before the tap. It does not pair with glasses.

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f4ed"><meta name="description" content="Who for Even G2. Follow the clues, then tap for the promise.">
+<title>Who · Intelligence</title><link rel="stylesheet" href="./demo/main.css">
+<header><span><i>Who</i> &nbsp; by Intelligence</span><a href="https://github.com/minsungp/who-g2">GitHub ↗</a></header>
+<main>
+<section id="stage">
+<img id="art" src="./demo/hello.jpg" alt="행사장에서 손을 흔드는 하나">
+<div id="visual"><small id="label">EVEN G2　 /　 INTERACTIVE DEMO</small><h1 id="title">Remember<br>me?</h1><div id="screen" hidden aria-live="polite"></div></div>
+</section>
+<section id="panel"><div><small id="step">00　 /　 05</small><h2 id="line">“저, 기억하세요?”</h2><p id="help">예시 대화를 한 줄씩 읽고 안경에 어떤 단서가 뜨는지 보세요.</p></div>
+<div id="controls"><button id="next">대화 시작　→</button><button id="again" hidden>처음부터</button></div></section>
+<form id="event" hidden><label>약속 날짜 <input required type="date" id="date"></label><button>내 캘린더에 담기 (.ics)</button></form>
+<details><summary>직접 대화 입력하기</summary>
+<p>한 사람의 자기소개를 한 줄씩 넣어 보세요. 예를 들어 “저는 민지예요.” “성수에서 만났어요.”처럼요. 이 브라우저에서만 처리합니다.</p>
+<textarea rows="4" id="captions" maxlength="2400" placeholder="I'm Hana.&#10;I design jewelry at Forma."></textarea>
+<label>직접 확인한 약속 (선택)<input id="promise" maxlength="100"></label><button id="custom">단서 보기</button><p id="error" role="alert"></p></details>
+<footer>화면은 G2 표시 방식을 재현한 웹 데모입니다. 얼굴 인식이나 녹음은 하지 않습니다. <a href="https://github.com/minsungp/who-g2/tree/main/evidence">공식 시뮬레이터 캡처 ↗</a></footer>
+</main><script type="module" src="./demo/main.js"></script></html>
