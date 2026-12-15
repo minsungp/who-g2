@@ -15,7 +15,7 @@ const states=[
  ['encounter.png','“어떤 게 제일 좋았어요?”','글을 읽은 에이전트가 세 번째 글을 골랐습니다.','대답 보기 →','tap'],
  ['answer.png','“7번이요. 보실래요?”','대화가 시작됩니다.','다시 체험하기']]
 let n=0
-function show(i){n=i;const [src,title,body,cta,key]=states[n];el('art').src='./demo/'+src;el('art').alt=title;el('line').textContent=title;el('help').textContent=body;el('step').textContent='0'+i+' / 06';el('next').textContent=cta;el('again').hidden=!i;el('visual').hidden=!key;el('stage').classList.toggle('on',!!key);if(key){el('display').src='./evidence/social-'+key+'.png';el('display').alt=title}}
+function show(i){n=i;const [src,title,body,cta,key]=states[n];el('art').src='./demo/'+src;el('art').alt=title;el('line').textContent=title;el('help').textContent=body;el('step').textContent='0'+i+' / 06';el('next').textContent=cta;el('again').hidden=!i;el('visual').hidden=!key;el('stage').classList.toggle('on',!!key);if(key){el('display').src='./demo/screen-'+key+'.png';el('display').alt=title}}
 el('next').onclick=()=>show((n+1)%states.length)
 el('again').onclick=()=>show(0)
 </script></html>

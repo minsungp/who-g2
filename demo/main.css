@@ -11,3 +11,4 @@ header,#panel,#event,#controls{display:flex;align-items:center;justify-content:s
 @keyframes float{50%{transform:translateY(-4%)}}
 @media(max-width:760px){#stage #visual.hud:not([hidden]){inset:auto 3% 3%;width:94%;height:46%;border-radius:14px;padding:3%}#stage.on #art{object-position:78% 50%}}
 @media(prefers-reduced-motion:reduce){.hud #guide{animation:none}}
+#stage.on .hud #display{filter:none;image-rendering:auto;object-fit:contain;object-position:left center}#stage #visual.hud:not([hidden]){background:#000f}
