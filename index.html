@@ -1,21 +1,21 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Who · After Hello</title><link rel="stylesheet" href="./demo/main.css">
-<header><span><i>Who</i>　by Intelligence</span><a href="https://youtu.be/-Q4fNQg6pgY">YouTube ↗</a></header>
-<main><section id="stage"><img id="art" src="./demo/after.jpg" alt="악수하는 장면"><div id="visual" class="hud" hidden><img id="guide" src="./demo/guide.png" alt=""><img id="mark" src="./demo/mark.png" alt="WHO / 01"><img id="display" alt=""><span id="brand">ARCA + EVEN G2</span></div></section>
-<section id="panel"><div><small id="step">00 / 06</small><h2 id="line">인사 다음엔 무슨 말을 하지?</h2><p id="help">상대가 직접 공유한 글에서 대화의 실마리를 찾으세요.</p></div><div id="controls"><button id="next">반지 탭 체험　→</button><button id="again" hidden>처음부터</button></div></section>
+<title>Watson · Everyone leaves clues. Watson connects them.</title><link rel="stylesheet" href="./demo/main.css">
+<header><span><i>Watson</i>　by Intelligence</span><a href="https://youtu.be/9zcYxZ-TFEo">YouTube ↗</a></header>
+<main><section id="stage"><img id="art" src="./demo/after.jpg" alt="안경과 반지"><div id="visual" class="hud" hidden><img id="guide" src="./demo/guide.png" alt=""><span id="mark" style="font:3.1cqw monospace;white-space:nowrap">WATSON / 01</span><img id="display" alt=""><span id="brand">ARCA + EVEN G2</span></div></section>
+<section id="panel"><div><small id="step">00 / 06</small><h2 id="line">인사 다음엔 무슨 말을 하지?</h2><p id="help">상대가 X에서 나를 팔로우하면 Watson이 공개 글에서 공통점을 찾습니다.</p></div><div id="controls"><button id="next">반지 탭 체험　→</button><button id="again" hidden>처음부터</button></div></section>
 <footer>가상 X 프로필과 공식 G2 시뮬레이터 캡처를 쓴 데모입니다. 실제 계정에 접속하지 않습니다.<br><a href="./recall.html">다시 만났을 때 약속 떠올리기</a>　 <a href="https://github.com/minsungp/who-g2">GitHub ↗</a></footer></main>
 <script type="module">
 const el=id=>document.getElementById(id)
 const states=[
- ['after.jpg','인사 다음엔 무슨 말을 하지?','상대가 직접 공유한 글에서 대화의 실마리를 찾으세요.','반지 탭 체험　→'],
- ['tapnew.png','하나 님, 프로필을 공유할까요?','X 프로필과 글 세 개를 한 번만 공유하는 예시입니다.','공유하기'],
- ['encounter.png','김하나 · 서울 · 산업 디자이너','“Industrial designer based in Seoul.”','다음 단서',1],
+ ['after.jpg','인사 다음엔 무슨 말을 하지?','상대가 X에서 나를 팔로우하면 Watson이 공개 글에서 공통점을 찾습니다.','반지 탭 체험　→'],
+ ['encounter.png','하나 님의 폰에 내 X 프로필이 열렸습니다.','하나 님이 나를 팔로우하면 어떤 단서가 보일까요?','팔로우'],
+ ['encounter.png','새 팔로워 김하나 · 서울 · 산업 디자이너','“Industrial designer based in Seoul.”','다음 단서',1],
  ['encounter.png','이 사람도 반지를 만들어요.','“Building a titanium ring. Finally got the fit right.”','다음 단서',2],
  ['encounter.png','무려 열두 가지 마감을 시험했대요.','“I just tested 12 different finishes. One clear winner.”','질문 보기','3'],
  ['encounter.png','“어떤 게 제일 좋았어요?”','글을 읽은 에이전트가 세 번째 글을 골랐습니다.','대답 보기 →','tap'],
  ['answer.png','“7번이요. 보실래요?”','대화가 시작됩니다.','다시 체험하기']]
 let n=0
-function show(i){n=i;const [src,title,body,cta,key]=states[n];el('art').src='./demo/'+src;el('art').alt=title;el('line').textContent=title;el('help').textContent=body;el('step').textContent='0'+i+' / 06';el('next').textContent=cta;el('again').hidden=!i;el('visual').hidden=!key;el('stage').classList.toggle('on',!!key);if(key){el('display').src='./demo/screen-'+key+'.png';el('display').alt=title}}
+function show(i){n=i;const [src,title,body,cta,key]=states[n];el('art').src='./demo/'+src;el('art').alt=title;el('line').textContent=title;el('help').textContent=body;el('step').textContent='0'+i+' / 06';el('next').textContent=cta;el('again').hidden=!i;el('visual').hidden=!key;el('stage').classList.toggle('on',!!key);if(key){el('mark').textContent='WATSON / 0'+(i-1);el('display').src='./demo/screen-'+key+'.png';el('display').alt=title}}
 el('next').onclick=()=>show((n+1)%states.length)
 el('again').onclick=()=>show(0)
 </script></html>

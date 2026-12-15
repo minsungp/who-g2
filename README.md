@@ -1,12 +1,12 @@
-# Who · After Hello
+# Watson · Everyone leaves clues. Watson connects them.
 
-[Watch the 48-second film](https://youtu.be/-Q4fNQg6pgY) · [Try the opt-in share](https://minsungp.github.io/who-g2/)
+[Watch the 52-second film](https://youtu.be/9zcYxZ-TFEo) · [Try the follow demo](https://minsungp.github.io/who-g2/)
 
-Two strangers shake hands. After Hana shares her profile, which of three posts gives you a question worth asking? The local agent selected the post about twelve finishes. “Which one won?”
+Two strangers shake hands. When Hana follows you on X, which of three posts gives you a question worth asking? The local agent selected the post about twelve finishes. “Which one won?”
 
-The new film uses generated photographs and synthetic narration. NFC and X sharing are staged. The browser replays the result. On Apple Silicon with mlx-lm and cached Qwen3-4B-Instruct-2507-4bit, run `python tools/profile.py fixtures/share.json` to reproduce the local selection. The selected post informed the scripted question. The separate [simulator replay](tools/test-simulator.py) sends [prepared cards](fixtures/social.json) and captures the G2 output. No live X ingestion, identity detection, or hardware pairing is claimed.
+The new film uses generated photographs and synthetic narration. NFC and the X follow are staged. The browser replays the result. On Apple Silicon with mlx-lm and cached Qwen3-4B-Instruct-2507-4bit, run `python tools/profile.py fixtures/share.json` to reproduce the local selection. The selected post informed the scripted question. The separate [simulator replay](tools/test-simulator.py) sends [prepared cards](fixtures/social.json) and captures the G2 output. No live X ingestion, identity detection, or hardware pairing is claimed.
 
-## Recall · companion demo
+## Recall · companion demo (legacy Who release)
 **Remember the promise.** A conversation companion for Even G2 by Intelligence · Ralphthon Physical T3 · Minsung Park.
 
 [Try the interactive story](https://minsungp.github.io/who-g2/recall.html) · [Download the prototype](https://github.com/minsungp/who-g2/releases/latest) · [Simulator evidence](evidence/)
